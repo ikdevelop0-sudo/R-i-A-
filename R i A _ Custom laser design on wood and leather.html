@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>R i A | Custom laser design on wood and leather</title>
+<meta name="claude:search" content="A one-page website for R i A, a CNC laser custom design workshop working in wood and leather. An animated laser engraves the logo, with product ideas, the ordering steps and a phone number to call.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;900&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#e9d3ac;--ink:#2b170c;--leather:#7a3d1d;--laser:#e8321e;--cream:#f6e7c8}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Karla,sans-serif}
+h1,h2,h3{font-family:'Big Shoulders Display',Impact,sans-serif;line-height:1}
+h1{font-size:clamp(2.6rem,9vw,5rem);font-weight:900}
+h2{font-size:2.4rem;margin-bottom:24px}
+h3{font-size:1.8rem}
+section,header,footer{padding:48px max(20px,calc(50% - 460px))}
+.board{width:100%;border-radius:14px;margin-bottom:28px;box-shadow:0 18px 30px -18px #2b170c;background:repeating-linear-gradient(177deg,#d9b57c 0 7px,#d2a96c 7px 9px,#ddbc85 9px 21px)}
+.board path{fill:none;stroke:#3a1c0a;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-block;margin-top:20px;padding:14px 26px;background:var(--ink);color:var(--cream);font-weight:700;text-decoration:none;border-radius:6px}
+.btn:focus-visible{outline:3px solid var(--laser);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.mat{padding:28px;border-radius:10px;transition:transform .25s}
+.mat:hover{transform:rotate(-1deg) scale(1.02)}
+.wood{background:#c79a5b}
+.hide{background:var(--leather);color:var(--cream);outline:2px dashed #e9c58f;outline-offset:-10px}
+ol{padding-left:1.2em;max-width:60ch}
+li{margin-bottom:12px}
+footer{background:var(--ink);color:var(--cream);text-align:center}
+footer a{color:var(--cream)}
+.num{display:block;font:900 clamp(2.2rem,10vw,4.5rem)/1.2 'Big Shoulders Display',Impact,sans-serif}
+</style>
+</head>
+<body>
+<header>
+<svg class="board" viewBox="0 0 600 300" role="img" aria-label="R i A engraved in wood by laser">
+<path d="M110 230V70H180C245 70 245 155 180 155H110M175 155L230 230"/>
+<path d="M300 135V230"/>
+<path d="M300 85V87"/>
+<path d="M370 230L430 70L490 230M393 172H467"/>
+<circle id="dot" r="7" fill="#fff3c4" stroke="#e8321e" stroke-width="5" style="filter:drop-shadow(0 0 10px #e8321e)"/>
+</svg>
+<h1>Your design, cut in wood and leather</h1>
+<p>R i A makes custom CNC laser pieces from your idea, name or logo.</p>
+<a class="btn" href="tel:+387603147640">Call +387 603147640</a>
+</header>
+<section>
+<h2>What we can make</h2>
+<div class="grid">
+<div class="mat wood"><h3>Wood</h3><p>Name signs, wall art, gift boxes, coasters, wedding decorations and business signs.</p></div>
+<div class="mat hide"><h3>Leather</h3><p>Wallets, keychains, belts, patches, notebook covers and logo labels.</p></div>
+</div>
+</section>
+<section>
+<h2>How to order</h2>
+<ol>
+<li>Call us and describe what you want.</li>
+<li>Send your drawing, photo or logo, or ask us to design it.</li>
+<li>Approve the design, material and price.</li>
+<li>We cut and engrave your piece.</li>
+</ol>
+</section>
+<section>
+<h2>From sheet to finished piece</h2>
+<svg id="cnc" viewBox="0 0 600 400" style="width:100%;border-radius:14px;background:#2b2523" role="img" aria-label="A CNC laser engraves and cuts an R i A wooden tag">
+<rect x="40" y="40" width="520" height="320" rx="6" fill="#c99f63"/>
+<path id="gap" opacity="0" fill="#2b170c" d="M200 120H400Q440 120 440 160V240Q440 280 400 280H200Q160 280 160 240V160Q160 120 200 120Z"/>
+<g id="piece" style="transition:transform 1s,filter 1s">
+<path id="face" fill="#c99f63" d="M200 120H400Q440 120 440 160V240Q440 280 400 280H200Q160 280 160 240V160Q160 120 200 120Z"/>
+<g fill="none" stroke="#3a1c0a" stroke-linecap="round" stroke-linejoin="round">
+<path class="cut" stroke-width="8" d="M245 235V165H268C295 165 295 200 268 200H245M266 200L288 235M315 195V235M315 174V176M340 235L365 165L390 235M350 212H380"/>
+<path class="cut" stroke-width="4" d="M207 200a12 12 0 1 1-24 0a12 12 0 1 1 24 0"/>
+<path class="cut" stroke-width="4" d="M200 120H400Q440 120 440 160V240Q440 280 400 280H200Q160 280 160 240V160Q160 120 200 120Z"/>
+</g>
+<circle id="hole" cx="195" cy="200" r="12" fill="#2b170c" opacity="0"/>
+</g>
+<g id="head">
+<rect x="-5" y="-400" width="10" height="370" fill="#8d8a88"/>
+<path d="M-18 -50H18V-24L5 -10H-5L-18 -24Z" fill="#4b4644"/>
+<path d="M0 -10V0" stroke="#e8321e" stroke-width="3"/>
+<circle r="6" fill="#fff3c4" stroke="#e8321e" stroke-width="4"/>
+</g>
+</svg>
+<p id="state" aria-live="polite">Ready to cut.</p>
+<button id="again" class="btn" style="border:0;font:700 17px Karla,sans-serif;cursor:pointer">Cut again</button>
+</section>
+<footer>
+<h2>Have an idea?</h2>
+<a class="num" href="tel:+387603147640">+387 603147640</a>
+<p>R i A, custom laser design</p>
+</footer>
+<script>
+const paths=[...document.querySelectorAll('.board path')],dot=document.getElementById('dot');
+const lens=paths.map(p=>p.getTotalLength());
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  paths.forEach((p,i)=>{p.style.strokeDasharray=lens[i]+' '+(lens[i]+30);p.style.strokeDashoffset=lens[i];p.style.opacity=0});
+  let i=0,d=0,last;
+  requestAnimationFrame(function step(t){
+    d+=Math.min(t-(last??t),50)*.35;last=t;
+    const p=paths[i];p.style.opacity=1;
+    const at=Math.min(d,lens[i]);
+    p.style.strokeDashoffset=lens[i]-at;
+    const q=p.getPointAtLength(at);dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y);
+    if(d>=lens[i]){i++;d=0}
+    if(i<paths.length)requestAnimationFrame(step);else dot.style.display='none';
+  });
+}else dot.style.display='none';
+(()=>{
+const $=id=>document.getElementById(id),cuts=[...document.querySelectorAll('.cut')],len=cuts.map(p=>p.getTotalLength());
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let run=0;
+function finish(){$('head').style.display='none';$('gap').style.opacity=1;$('hole').style.opacity=1;$('face').setAttribute('fill','#ddb878');$('piece').style.transform='translate(14px,-28px)';$('piece').style.filter='drop-shadow(-14px 24px 8px rgba(0,0,0,.55))';$('state').textContent='Finished: your tag is cut and ready.'}
+function start(){
+const me=++run;let i=0,d=0,last;
+$('piece').style.transform=$('piece').style.filter='';$('gap').style.opacity=$('hole').style.opacity=0;$('face').setAttribute('fill','#c99f63');
+if(still){finish();return}
+$('head').style.display='';
+cuts.forEach((p,k)=>{p.style.strokeDasharray=len[k]+' '+(len[k]+30);p.style.strokeDashoffset=len[k];p.style.opacity=0});
+requestAnimationFrame(function step(t){
+if(me!==run)return;
+d+=Math.min(t-(last??t),50)*.22;last=t;
+const p=cuts[i],at=Math.min(d,len[i]),q=p.getPointAtLength(at);
+p.style.opacity=1;p.style.strokeDashoffset=len[i]-at;
+$('head').setAttribute('transform','translate('+q.x+' '+q.y+')');
+$('state').textContent=i?'Cutting the shape…':'Engraving the logo…';
+if(d>=len[i]){i++;d=0}
+if(i<cuts.length)requestAnimationFrame(step);else finish();
+});
+}
+$('again').onclick=start;
+const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();start()}},{threshold:.5});
+io.observe($('cnc'));
+})();
+</script>
+</body>
+</html>

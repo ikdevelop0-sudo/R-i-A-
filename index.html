@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>R i A | Custom laser design on wood and leather</title>
+<meta name="description" content="R i A makes custom CNC laser designs in wood and leather. Call +387 603147640.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;900&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg">
+</head>
+<body>
+<header>
+<svg class="board" viewBox="0 0 600 300" role="img" aria-label="R i A engraved in wood by laser">
+<path d="M110 230V70H180C245 70 245 155 180 155H110M175 155L230 230"/>
+<path d="M300 135V230"/>
+<path d="M300 85V87"/>
+<path d="M370 230L430 70L490 230M393 172H467"/>
+<circle id="dot" r="7" fill="#fff3c4" stroke="#e8321e" stroke-width="5" style="filter:drop-shadow(0 0 10px #e8321e)"/>
+</svg>
+<h1>Your design, cut in wood and leather</h1>
+<p>R i A makes custom CNC laser pieces from your idea, name or logo.</p>
+<a class="btn" href="tel:+387603147640">Call +387 603147640</a>
+</header>
+<section>
+<h2>What we can make</h2>
+<div class="grid">
+<div class="mat wood"><h3>Wood</h3><p>Name signs, wall art, gift boxes, coasters, wedding decorations and business signs.</p></div>
+<div class="mat hide"><h3>Leather</h3><p>Wallets, keychains, belts, patches, notebook covers and logo labels.</p></div>
+</div>
+</section>
+<section>
+<h2>How to order</h2>
+<ol>
+<li>Call us and describe what you want.</li>
+<li>Send your drawing, photo or logo, or ask us to design it.</li>
+<li>Approve the design, material and price.</li>
+<li>We cut and engrave your piece.</li>
+</ol>
+</section>
+<section>
+<h2>From sheet to finished piece</h2>
+<svg id="cnc" viewBox="0 0 600 400" style="width:100%;border-radius:14px;background:#2b2523" role="img" aria-label="A CNC laser engraves and cuts an R i A wooden tag">
+<rect x="40" y="40" width="520" height="320" rx="6" fill="#c99f63"/>
+<path id="gap" opacity="0" fill="#2b170c" d="M200 120H400Q440 120 440 160V240Q440 280 400 280H200Q160 280 160 240V160Q160 120 200 120Z"/>
+<g id="piece" style="transition:transform 1s,filter 1s">
+<path id="face" fill="#c99f63" d="M200 120H400Q440 120 440 160V240Q440 280 400 280H200Q160 280 160 240V160Q160 120 200 120Z"/>
+<g fill="none" stroke="#3a1c0a" stroke-linecap="round" stroke-linejoin="round">
+<path class="cut" stroke-width="8" d="M245 235V165H268C295 165 295 200 268 200H245M266 200L288 235M315 195V235M315 174V176M340 235L365 165L390 235M350 212H380"/>
+<path class="cut" stroke-width="4" d="M207 200a12 12 0 1 1-24 0a12 12 0 1 1 24 0"/>
+<path class="cut" stroke-width="4" d="M200 120H400Q440 120 440 160V240Q440 280 400 280H200Q160 280 160 240V160Q160 120 200 120Z"/>
+</g>
+<circle id="hole" cx="195" cy="200" r="12" fill="#2b170c" opacity="0"/>
+</g>
+<g id="head">
+<rect x="-5" y="-400" width="10" height="370" fill="#8d8a88"/>
+<path d="M-18 -50H18V-24L5 -10H-5L-18 -24Z" fill="#4b4644"/>
+<path d="M0 -10V0" stroke="#e8321e" stroke-width="3"/>
+<circle r="6" fill="#fff3c4" stroke="#e8321e" stroke-width="4"/>
+</g>
+</svg>
+<p id="state" aria-live="polite">Ready to cut.</p>
+<button id="again" class="btn" style="border:0;font:700 17px Karla,sans-serif;cursor:pointer">Cut again</button>
+</section>
+<footer>
+<h2>Have an idea?</h2>
+<a class="num" href="tel:+387603147640">+387 603147640</a>
+<p>R i A, custom laser design</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>R i A | Custom laser design on wood and leather</title>
+<meta name="claude:search" content="A one-page website for R i A, a CNC laser custom design workshop working in wood and leather. An animated laser engraves the logo, with product ideas, the ordering steps and a phone number to call.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;900&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#e9d3ac;--ink:#2b170c;--leather:#7a3d1d;--laser:#e8321e;--cream:#f6e7c8}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Karla,sans-serif}
+h1,h2,h3{font-family:'Big Shoulders Display',Impact,sans-serif;line-height:1}
+h1{font-size:clamp(2.6rem,9vw,5rem);font-weight:900}
+h2{font-size:2.4rem;margin-bottom:24px}
+h3{font-size:1.8rem}
+section,header,footer{padding:48px max(20px,calc(50% - 460px))}
+.board{width:100%;border-radius:14px;margin-bottom:28px;box-shadow:0 18px 30px -18px #2b170c;background:repeating-linear-gradient(177deg,#d9b57c 0 7px,#d2a96c 7px 9px,#ddbc85 9px 21px)}
+.board path{fill:none;stroke:#3a1c0a;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-block;margin-top:20px;padding:14px 26px;background:var(--ink);color:var(--cream);font-weight:700;text-decoration:none;border-radius:6px}
+.btn:focus-visible{outline:3px solid var(--laser);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.mat{padding:28px;border-radius:10px;transition:transform .25s}
+.mat:hover{transform:rotate(-1deg) scale(1.02)}
+.wood{background:#c79a5b}
+.hide{background:var(--leather);color:var(--cream);outline:2px dashed #e9c58f;outline-offset:-10px}
+ol{padding-left:1.2em;max-width:60ch}
+li{margin-bottom:12px}
+footer{background:var(--ink);color:var(--cream);text-align:center}
+footer a{color:var(--cream)}
+.num{display:block;font:900 clamp(2.2rem,10vw,4.5rem)/1.2 'Big Shoulders Display',Impact,sans-serif}
+.stage{perspective:800px;height:230px;display:grid;place-items:center;margin-top:24px}
+.tag{position:relative;width:min(280px,75vw);height:150px;transform-style:preserve-3d;animation:spin 9s linear infinite}
+.tag i{position:absolute;inset:0;border-radius:28px;background:#6b3f1c;transform:translateZ(var(--z))}
+.tag b{position:absolute;inset:0;display:grid;place-items:center;border-radius:28px;background:#d2a96c;color:#3a1c0a;font:900 80px 'Big Shoulders Display',Impact,sans-serif;backface-visibility:hidden;transform:translateZ(13px)}
+.tag b+b{transform:rotateY(180deg) translateZ(13px);background:#7a3d1d;color:#f6e7c8}
+@keyframes spin{from{transform:rotateX(-14deg) rotateY(0)}to{transform:rotateX(-14deg) rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.tag{animation:none;transform:rotateX(-14deg) rotateY(-28deg)}}
+.board,#cnc,.mat{transition:transform .2s;box-shadow:0 24px 30px -18px #2b170c}
+#hero{height:320vh;background:#17100c}
+#pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#f6e7c8;text-align:center;background:radial-gradient(circle at 50% 50%,#4a2f1d,#17100c 70%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.top,.bottom{position:absolute;left:16px;right:16px;pointer-events:none}
+.top{top:20px}.bottom{bottom:24px}.bottom a{pointer-events:auto;background:#f6e7c8;color:#2b170c}
+.top h1{font-size:clamp(2.2rem,7vw,4.5rem)}
+</style>
+</head>
+<body>
+<div id="hero"><div id="pin">
+<canvas id="gl" role="img" aria-label="3D R i A tags in wood and leather"></canvas>
+<div class="top"><h1>Your design, cut in wood and leather</h1></div>
+<div class="bottom"><p id="cap" aria-live="polite">Scroll to start the laser. Drag to turn.</p><a class="btn" href="tel:+387603147640">Call +387 603147640</a></div>
+</div></div>
+<section>
+<h2>What we can make</h2>
+<div class="grid">
+<div class="mat wood"><h3>Wood</h3><p>Name signs, wall art, gift boxes, coasters, wedding decorations and business signs.</p></div>
+<div class="mat hide"><h3>Leather</h3><p>Wallets, keychains, belts, patches, notebook covers and logo labels.</p></div>
+</div>
+</section>
+<section>
+<h2>How to order</h2>
+<ol>
+<li>Call us and describe what you want.</li>
+<li>Send your drawing, photo or logo, or ask us to design it.</li>
+<li>Approve the design, material and price.</li>
+<li>We cut and engrave your piece.</li>
+</ol>
+</section>
+<section>
+<h2>From sheet to finished piece</h2>
+<svg id="cnc" viewBox="0 0 600 400" style="width:100%;border-radius:14px;background:#2b2523" role="img" aria-label="A CNC laser engraves and cuts an R i A wooden tag">
+<rect x="40" y="40" width="520" height="320" rx="6" fill="#c99f63"/>
+<path id="gap" opacity="0" fill="#2b170c" d="M200 120H400Q440 120 440 160V240Q440 280 400 280H200Q160 280 160 240V160Q160 120 200 120Z"/>
+<g id="piece" style="transition:transform 1s,filter 1s">
+<path id="face" fill="#c99f63" d="M200 120H400Q440 120 440 160V240Q440 280 400 280H200Q160 280 160 240V160Q160 120 200 120Z"/>
+<g fill="none" stroke="#3a1c0a" stroke-linecap="round" stroke-linejoin="round">
+<path class="cut" stroke-width="8" d="M245 235V165H268C295 165 295 200 268 200H245M266 200L288 235M315 195V235M315 174V176M340 235L365 165L390 235M350 212H380"/>
+<path class="cut" stroke-width="4" d="M207 200a12 12 0 1 1-24 0a12 12 0 1 1 24 0"/>
+<path class="cut" stroke-width="4" d="M200 120H400Q440 120 440 160V240Q440 280 400 280H200Q160 280 160 240V160Q160 120 200 120Z"/>
+</g>
+<circle id="hole" cx="195" cy="200" r="12" fill="#2b170c" opacity="0"/>
+</g>
+<g id="head">
+<rect x="-5" y="-400" width="10" height="370" fill="#8d8a88"/>
+<path d="M-18 -50H18V-24L5 -10H-5L-18 -24Z" fill="#4b4644"/>
+<path d="M0 -10V0" stroke="#e8321e" stroke-width="3"/>
+<circle r="6" fill="#fff3c4" stroke="#e8321e" stroke-width="4"/>
+</g>
+</svg>
+<p id="state" aria-live="polite">Ready to cut.</p>
+<button id="again" class="btn" style="border:0;font:700 17px Karla,sans-serif;cursor:pointer">Cut again</button>
+</section>
+<footer>
+<h2>Have an idea?</h2>
+<a class="num" href="tel:+387603147640">+387 603147640</a>
+<p>R i A, custom laser design</p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),cuts=[...document.querySelectorAll('.cut')],len=cuts.map(p=>p.getTotalLength());
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let run=0;
+function finish(){$('head').style.display='none';$('gap').style.opacity=1;$('hole').style.opacity=1;$('face').setAttribute('fill','#ddb878');$('piece').style.transform='translate(14px,-28px)';$('piece').style.filter='drop-shadow(-14px 24px 8px rgba(0,0,0,.55))';$('state').textContent='Finished: your tag is cut and ready.'}
+function start(){
+const me=++run;let i=0,d=0,last;
+$('piece').style.transform=$('piece').style.filter='';$('gap').style.opacity=$('hole').style.opacity=0;$('face').setAttribute('fill','#c99f63');
+if(still){finish();return}
+$('head').style.display='';
+cuts.forEach((p,k)=>{p.style.strokeDasharray=len[k]+' '+(len[k]+30);p.style.strokeDashoffset=len[k];p.style.opacity=0});
+requestAnimationFrame(function step(t){
+if(me!==run)return;
+d+=Math.min(t-(last??t),50)*.22;last=t;
+const p=cuts[i],at=Math.min(d,len[i]),q=p.getPointAtLength(at);
+p.style.opacity=1;p.style.strokeDashoffset=len[i]-at;
+$('head').setAttribute('transform','translate('+q.x+' '+q.y+')');
+$('state').textContent=i?'Cutting the shape…':'Engraving the logo…';
+if(d>=len[i]){i++;d=0}
+if(i<cuts.length)requestAnimationFrame(step);else finish();
+});
+}
+$('again').onclick=start;
+const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();start()}},{threshold:.5});
+io.observe($('cnc'));
+})();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.board,#cnc,.mat').forEach(el=>{
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateX(${-y*14}deg) rotateY(${x*14}deg)`});
+  ['pointerleave','pointercancel','pointerup'].forEach(n=>el.addEventListener(n,()=>el.style.transform=''));
+});
+
+(()=>{
+const cv=document.getElementById('gl'),hero=document.getElementById('hero'),cap=document.getElementById('cap');
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cap.textContent='Custom laser design in wood and leather.';return}
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);
+scene.add(new THREE.HemisphereLight(0xfff1d6,0x3a2416,.8));
+const sun=new THREE.DirectionalLight(0xffffff,.7);sun.position.set(3,4,6);scene.add(sun);
+function tag(base,grain,ink,stitch){
+  const c=document.createElement('canvas');c.width=1000;c.height=600;
+  const g=c.getContext('2d'),t=new THREE.CanvasTexture(c);
+  t.repeat.set(1/4,1/2.4);t.offset.set(.5,.5);
+  const noise=Array.from({length:stitch?2500:70},()=>[Math.random()*1000,Math.random()*600]);
+  function paint(p){
+    g.fillStyle=base;g.fillRect(0,0,1000,600);g.fillStyle=g.strokeStyle=grain;
+    noise.forEach(([x,y])=>{if(stitch)g.fillRect(x,y,4,4);else{g.lineWidth=1+x%4;g.beginPath();g.moveTo(0,y);g.bezierCurveTo(300,y+x%40-20,700,y-x%30+15,1000,y);g.stroke()}});
+    if(stitch){g.strokeStyle='#e9c58f';g.lineWidth=7;g.setLineDash([24,18]);g.strokeRect(45,45,910,510);g.setLineDash([])}
+    g.save();g.beginPath();g.rect(0,0,180+p*700,600);g.clip();
+    g.fillStyle=ink;g.font='900 230px Arial Black,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('R i A',530,310);g.restore();
+    t.needsUpdate=true;
+  }
+  const w=2,h=1.2,r=.35,S=new THREE.Shape();
+  S.moveTo(-w+r,-h);S.lineTo(w-r,-h);S.quadraticCurveTo(w,-h,w,-h+r);S.lineTo(w,h-r);S.quadraticCurveTo(w,h,w-r,h);S.lineTo(-w+r,h);S.quadraticCurveTo(-w,h,-w,h-r);S.lineTo(-w,-h+r);S.quadraticCurveTo(-w,-h,-w+r,-h);
+  const hole=new THREE.Path();hole.absarc(-1.6,0,.16,0,Math.PI*2,true);S.holes.push(hole);
+  const geo=new THREE.ExtrudeGeometry(S,{depth:.25,bevelEnabled:true,bevelSize:.04,bevelThickness:.04,bevelSegments:3,curveSegments:24});
+  geo.translate(0,0,-.125);
+  const mesh=new THREE.Mesh(geo,[new THREE.MeshStandardMaterial({map:t,roughness:.75}),new THREE.MeshStandardMaterial({color:stitch?0x4a220f:0x5a3015,roughness:.9})]);
+  scene.add(mesh);paint(0);return{mesh,paint};
+}
+const wood=tag('#d2a96c','rgba(120,70,30,.28)','#3a1c0a'),leather=tag('#8a4520','rgba(40,15,5,.25)','#2a1005',true);
+const beam=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,5,8),new THREE.MeshBasicMaterial({color:0xff3b22}));
+const spark=new THREE.Mesh(new THREE.SphereGeometry(.08,12,12),new THREE.MeshBasicMaterial({color:0xfff3c4}));
+scene.add(beam,spark);
+const N=120,pos=new Float32Array(N*3),dust=new THREE.BufferGeometry();
+dust.setAttribute('position',new THREE.BufferAttribute(pos.map(()=>(Math.random()-.5)*12),3));
+const stars=new THREE.Points(dust,new THREE.PointsMaterial({color:0xffb066,size:.05}));scene.add(stars);
+let drag=0,from=null,last=-1;
+cv.onpointerdown=e=>from=e.clientX-drag*150;
+cv.onpointermove=e=>{if(from!==null)drag=(e.clientX-from)/150};
+cv.onpointerup=cv.onpointercancel=()=>from=null;
+const clamp=v=>Math.max(0,Math.min(1,v)),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(ms){
+  requestAnimationFrame(frame);
+  const box=hero.getBoundingClientRect();if(box.bottom<0)return;
+  const W=cv.clientWidth,H=cv.clientHeight;
+  if(cv.width!==Math.floor(W*R.getPixelRatio())||cv.height!==Math.floor(H*R.getPixelRatio())){R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
+  cam.position.z=Math.max(9,6.5/cam.aspect);
+  const p=clamp(-box.top/(box.height-H)),cut=clamp((p-.1)/.45),two=clamp((p-.65)/.3),time=still?0:ms/1000;
+  if(Math.abs(cut-last)>.004){wood.paint(cut);last=cut;leather.paint(1)}
+  const busy=cut>0&&cut<1;
+  wood.mesh.position.y=two*1.45;
+  wood.mesh.rotation.set(Math.sin(time)*.06,(busy?0:Math.sin(time*.7)*.35)+drag+two*.35,0);
+  leather.mesh.position.set((1-two)*9,-1.45,0);
+  leather.mesh.rotation.set(0,-.35+drag+Math.sin(time*.7)*.2,0);
+  const x=-1.28+cut*2.8,y=Math.sin(ms/40)*.35;
+  beam.visible=spark.visible=busy;beam.position.set(x,y+2.5,.35);spark.position.set(x,y,.22);
+  stars.rotation.y=time*.04;
+  cap.textContent=two>.5?'Wood or leather, made for you.':busy?'The laser is engraving…':cut>=1?'Finished.':'Scroll to start the laser. Drag to turn.';
+  R.render(scene,cam);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
